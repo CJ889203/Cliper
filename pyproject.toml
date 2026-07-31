@@ -1,16 +1,27 @@
 [project]
 name = "cliper"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI 视频镜头切分工具(PySceneDetect + TransNetV2,GPU 加速)"
 readme = "README.md"
 authors = [
     { name = "CJ889203", email = "270661598@qq.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "av>=18.0.0",
+    "dashscope>=1.26.4",
+    "onnxruntime-gpu[cuda,cudnn]>=1.28.0",
+    "openai>=2.51.0",
+    "scenedetect>=0.7,<0.8",
+    "soundfile>=0.14.0",
+]
+
+[tool.uv]
+# 本项目仅面向 Windows AMD64；确保 nvidia CUDA 运行库按 Windows wheel 解析
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
 
 [project.scripts]
-cliper = "cliper:main"
+cliper = "cliper.scene_splitter:main"
 
 [build-system]
 requires = ["uv_build>=0.12.0,<0.13.0"]
